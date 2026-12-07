@@ -29,7 +29,7 @@ A fast, responsive, no-build static website for an event planning business.
 
 ## Customise
 
-- **Business name, phone, email:** search `Evently`, `hello@example.com` and `+91 00000 00000` in `index.html`.
+- **Business name, phone, email:** search `Evently`, `patidarji123@gmail.com` and `+91 7722952798` in `index.html`.
 - **Contact form email:** change `CONTACT_EMAIL` at the bottom of `script.js`.
 - **Prices:** edit the Packages section in `index.html`.
 - **Budget estimator rates:** edit `RATES` and `SPLIT` at the top of the estimator section in `script.js`.
