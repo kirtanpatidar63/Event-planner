@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Evently – Event Planning Made Effortless</title>
+  <meta name="description" content="Plan weddings, birthdays, corporate events and more. Get a free budget estimate and a planning checklist." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#home" class="logo">Event<span>ly</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+      <nav id="navLinks" class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#packages">Packages</a>
+        <a href="#planner">Planner</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact" class="btn btn-small">Book a Call</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="home" class="hero">
+      <div class="container hero-inner">
+        <p class="eyebrow">Event planning &amp; management</p>
+        <h1>Moments worth <em>remembering</em>, planned without the stress.</h1>
+        <p class="lead">From intimate birthdays to grand weddings and corporate summits — we handle the details so you can enjoy the day.</p>
+        <div class="hero-cta">
+          <a href="#planner" class="btn">Plan Your Event</a>
+          <a href="#services" class="btn btn-ghost">Our Services</a>
+        </div>
+        <ul class="stats">
+          <li><strong>500+</strong><span>Events planned</span></li>
+          <li><strong>120+</strong><span>Trusted vendors</span></li>
+          <li><strong>8 yrs</strong><span>Experience</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="section">
+      <div class="container">
+        <h2 class="section-title">What we do</h2>
+        <p class="section-sub">Every event is different. Pick a category and we tailor the plan to you.</p>
+        <div class="grid grid-4">
+          <article class="card"><div class="icon">💍</div><h3>Weddings</h3><p>Venue, décor, catering, photography and the full-day schedule.</p></article>
+          <article class="card"><div class="icon">🎂</div><h3>Birthdays</h3><p>Themes, entertainment and treats for every age and budget.</p></article>
+          <article class="card"><div class="icon">🏢</div><h3>Corporate</h3><p>Conferences, launches, offsites and team celebrations.</p></article>
+          <article class="card"><div class="icon">🎓</div><h3>Social &amp; Others</h3><p>Anniversaries, baby showers, reunions and festivals.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PACKAGES -->
+    <section id="packages" class="section alt">
+      <div class="container">
+        <h2 class="section-title">Planning packages</h2>
+        <p class="section-sub">Sample tiers — edit the names and prices in <code>index.html</code> to match your business.</p>
+        <div class="grid grid-3">
+          <article class="card price">
+            <h3>Essential</h3>
+            <p class="amount">₹25,000<small> starting</small></p>
+            <ul>
+              <li>Initial consultation</li>
+              <li>Vendor shortlist</li>
+              <li>Day-of checklist</li>
+            </ul>
+            <a href="#contact" class="btn btn-ghost" data-package="Essential">Choose</a>
+          </article>
+          <article class="card price featured">
+            <span class="badge">Most popular</span>
+            <h3>Signature</h3>
+            <p class="amount">₹75,000<small> starting</small></p>
+            <ul>
+              <li>Everything in Essential</li>
+              <li>Venue &amp; catering booking</li>
+              <li>Décor design</li>
+              <li>On-site coordinator</li>
+            </ul>
+            <a href="#contact" class="btn" data-package="Signature">Choose</a>
+          </article>
+          <article class="card price">
+            <h3>Luxe</h3>
+            <p class="amount">₹2,00,000<small> starting</small></p>
+            <ul>
+              <li>Everything in Signature</li>
+              <li>Full production &amp; staging</li>
+              <li>Guest management</li>
+              <li>Dedicated planning team</li>
+            </ul>
+            <a href="#contact" class="btn btn-ghost" data-package="Luxe">Choose</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLANNER TOOLS -->
+    <section id="planner" class="section">
+      <div class="container">
+        <h2 class="section-title">Your free planning tools</h2>
+        <p class="section-sub">Get a quick budget estimate and keep track of tasks. Your checklist is saved in your browser.</p>
+
+        <div class="planner-grid">
+          <!-- Budget estimator -->
+          <div class="panel">
+            <h3>Budget estimator</h3>
+            <form id="budgetForm" class="form">
+              <label>Event type
+                <select id="eventType">
+                  <option value="wedding">Wedding</option>
+                  <option value="birthday">Birthday</option>
+                  <option value="corporate">Corporate</option>
+                  <option value="social">Social / Other</option>
+                </select>
+              </label>
+              <label>Number of guests
+                <input type="number" id="guests" min="1" value="100" required />
+              </label>
+              <label>Style
+                <select id="tier">
+                  <option value="1">Simple</option>
+                  <option value="1.5" selected>Standard</option>
+                  <option value="2.2">Premium</option>
+                </select>
+              </label>
+              <button type="submit" class="btn">Estimate</button>
+            </form>
+            <div id="budgetResult" class="result" hidden></div>
+          </div>
+
+          <!-- Checklist -->
+          <div class="panel">
+            <h3>Event checklist</h3>
+            <form id="taskForm" class="task-form">
+              <input type="text" id="taskInput" placeholder="Add a task, e.g. Book photographer" required />
+              <button type="submit" class="btn btn-small">Add</button>
+            </form>
+            <div class="progress"><div id="progressBar"></div></div>
+            <p id="progressText" class="muted"></p>
+            <ul id="taskList" class="tasks"></ul>
+            <button id="clearDone" class="link-btn">Clear completed</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" class="section alt">
+      <div class="container">
+        <h2 class="section-title">Gallery</h2>
+        <p class="section-sub">Placeholder tiles. Replace with your own event photos by using <code>&lt;img src="images/your-photo.jpg"&gt;</code>.</p>
+        <div class="gallery">
+          <div class="tile t1"><span>Garden Wedding</span></div>
+          <div class="tile t2"><span>Product Launch</span></div>
+          <div class="tile t3"><span>Birthday Bash</span></div>
+          <div class="tile t4"><span>Gala Dinner</span></div>
+          <div class="tile t5"><span>Sangeet Night</span></div>
+          <div class="tile t6"><span>Team Offsite</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+      <div class="container contact-wrap">
+        <div>
+          <h2 class="section-title left">Let's plan your event</h2>
+          <p>Tell us a little about what you have in mind and we'll get back within 24 hours.</p>
+          <ul class="contact-list">
+            <li>📧 hello@example.com</li>
+            <li>📞 +91 00000 00000</li>
+            <li>📍 Your City, India</li>
+          </ul>
+        </div>
+        <form id="contactForm" class="panel form">
+          <label>Name <input type="text" id="cName" required /></label>
+          <label>Email <input type="email" id="cEmail" required /></label>
+          <label>Event type
+            <select id="cType">
+              <option>Wedding</option><option>Birthday</option><option>Corporate</option><option>Other</option>
+            </select>
+          </label>
+          <label>Package
+            <select id="cPackage">
+              <option>Not sure yet</option><option>Essential</option><option>Signature</option><option>Luxe</option>
+            </select>
+          </label>
+          <label>Event date <input type="date" id="cDate" /></label>
+          <label>Message <textarea id="cMsg" rows="4"></textarea></label>
+          <button type="submit" class="btn">Send enquiry</button>
+          <p class="muted small">Opens your email app with the details filled in. See README to connect a form service instead.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© <span id="year"></span> Evently. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
